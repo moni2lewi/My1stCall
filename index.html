@@ -47,18 +47,18 @@
       border-radius: 28px;
       overflow: hidden;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-      border: 3px solid rgba(255, 255, 255, 0.65);
+      border: 3px solid rgba(255, 255, 255, 0.75);
       animation: float 2s infinite;
       margin-bottom: 16px;
-      background: #7ec4ff;
+      background: linear-gradient(180deg, #9ad8ff 0%, #c8f29b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .start-icon {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 45% 76%;
-      transform: scale(1.48);
-      transform-origin: 45% 76%;
       display: block;
     }
     .start-btn { background: #ffebcd; color: #2a72d4; border: none; padding: 18px 40px; border-radius: 30px; font-size: 1.2rem; font-weight: 800; margin-top: 20px; box-shadow: 0 6px 0 #c2a67a; cursor: pointer; }
@@ -67,18 +67,17 @@
     /* ================= LOCK SCREEN ================= */
     #lockScreen { background: linear-gradient(180deg, #5ab4f0 0%, #2a72d4 100%); align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; z-index: 100; }
     .lock-ellie {
-      width: 160px;
-      height: 160px;
+      width: 165px;
+      height: 165px;
       border-radius: 28px;
       object-fit: cover;
-      object-position: 45% 76%;
-      border: 3px solid rgba(255, 255, 255, 0.65);
+      border: 3px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       margin-bottom: 20px;
+      background: linear-gradient(180deg, #9ad8ff 0%, #c8f29b 100%);
     }
     .lock-title { font-size: 2.5rem; font-weight: 900; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 5px; }
     .lock-sub { font-size: 1rem; color: #e0f0ff; font-weight: 600; margin-bottom: 30px; }
-    .lock-btn { background: rgba(255,255,255,0.2); border: 2px solid #fff; color: #fff; border-radius: 30px; padding: 14px 40px; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
     /* ================= HOME SCREEN (iOS Grid) ================= */
@@ -90,10 +89,10 @@
       height: 64px;
       border-radius: 14px;
       object-fit: cover;
-      object-position: 45% 74%;
       flex-shrink: 0;
-      border: 2px solid rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(180deg, #9ad8ff 0%, #c8f29b 100%);
     }
     .home-widget .w-text { color: #fff; font-weight: 600; font-size: 0.95rem; line-height: 1.35; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
     
@@ -122,7 +121,7 @@
     .activity-content { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; }
     .activity-board { background: #fff; border-radius: 24px; padding: 24px; width: 100%; border: 3px solid #e0e0e0; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
     .board-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 20px; }
-    .board-btn { width: 80px; height: 80px; border-radius: 20px; border: none; background: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 0 #ccc; border: 2px solid #fff; }
+    .board-btn { width: 84px; height: 84px; border-radius: 20px; border: none; background: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 0 #ccc; border: 2px solid #fff; }
     .board-btn:active { transform: translateY(4px); box-shadow: none; }
     .board-btn span { font-size: 0.75rem; font-weight: 700; color: #333; margin-top: 4px; }
     .color-swatch { width: 70px; height: 70px; border-radius: 20px; box-shadow: 0 4px 0 rgba(0,0,0,0.2); border: 3px solid #fff; cursor: pointer; }
@@ -176,16 +175,16 @@
     <!-- ============ 1. START / AUDIO UNLOCK ============ -->
     <div id="startScreen" class="screen active">
       <div class="start-icon-frame">
-        <img src="ellie-start.jpg" alt="Ellie the Elephant holding a phone" class="start-icon">
+        <img class="start-icon ellie-art" alt="Ellie the Elephant holding a phone">
       </div>
       <h1 style="font-size:2rem; margin-bottom:10px;">My1stCall</h1>
-      <p style="font-size:1.1rem; opacity:0.8; margin-bottom:20px;">Tap below to turn on voices and start playing.</p>
+      <p style="font-size:1.1rem; opacity:0.85; margin-bottom:20px;">Tap below to turn on voices and start playing.</p>
       <button class="start-btn" id="startBtn">▶️ Start Game</button>
     </div>
 
     <!-- ============ 2. LOCK SCREEN ============ -->
     <div id="lockScreen" class="screen" style="display:none;">
-      <img src="ellie-start.jpg" alt="Ellie the Elephant" class="lock-ellie">
+      <img class="lock-ellie ellie-art" alt="Ellie the Elephant holding a phone">
       <div class="lock-title">My1stCall</div>
       <div class="lock-sub">Tap anywhere to unlock</div>
     </div>
@@ -194,7 +193,7 @@
     <div id="homeScreen" class="screen" style="display:none;">
       
       <div class="home-widget">
-        <img src="ellie-start.jpg" alt="Ellie the Elephant" class="w-icon">
+        <img class="w-icon ellie-art" alt="Ellie the Elephant">
         <div class="w-text">Hi! I'm Ellie. Tap a person to call, or pick an activity!</div>
       </div>
 
@@ -322,6 +321,85 @@
 
 <script>
 /* ============================================================
+   0. BUILT-IN ELLIE ARTWORK (Works standalone on Netlify!)
+   ============================================================ */
+const ellieSvg = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fd3ff"/>
+      <stop offset="68%" stop-color="#d8f1ff"/>
+      <stop offset="69%" stop-color="#9be15d"/>
+      <stop offset="100%" stop-color="#56ab2f"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8da1" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff8da1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#sky)"/>
+  <!-- Rainbow -->
+  <path d="M190 225 A75 75 0 0 1 330 225" fill="none" stroke="#ff6b6b" stroke-width="8" opacity="0.75"/>
+  <path d="M198 225 A67 67 0 0 1 322 225" fill="none" stroke="#ffd93d" stroke-width="8" opacity="0.75"/>
+  <path d="M206 225 A59 59 0 0 1 314 225" fill="none" stroke="#6bcb77" stroke-width="8" opacity="0.75"/>
+  <path d="M214 225 A51 51 0 0 1 306 225" fill="none" stroke="#4d96ff" stroke-width="8" opacity="0.75"/>
+  <!-- Left & Right Ears -->
+  <ellipse cx="82" cy="145" rx="46" ry="56" fill="#b8c0c8" stroke="#8d96a0" stroke-width="4"/>
+  <ellipse cx="85" cy="147" rx="31" ry="40" fill="#f7a8b8"/>
+  <ellipse cx="250" cy="145" rx="46" ry="56" fill="#b8c0c8" stroke="#8d96a0" stroke-width="4"/>
+  <ellipse cx="247" cy="147" rx="31" ry="40" fill="#f7a8b8"/>
+  <!-- Body -->
+  <ellipse cx="172" cy="245" rx="68" ry="58" fill="#c5cdd4" stroke="#8d96a0" stroke-width="4"/>
+  <ellipse cx="176" cy="248" rx="42" ry="38" fill="#dfe5ea"/>
+  <!-- Feet -->
+  <ellipse cx="148" cy="292" rx="26" ry="18" fill="#b8c0c8" stroke="#8d96a0" stroke-width="3"/>
+  <circle cx="136" cy="286" r="5" fill="#ede6d6"/>
+  <circle cx="148" cy="283" r="5" fill="#ede6d6"/>
+  <circle cx="160" cy="286" r="5" fill="#ede6d6"/>
+  <ellipse cx="206" cy="292" rx="26" ry="18" fill="#b8c0c8" stroke="#8d96a0" stroke-width="3"/>
+  <circle cx="194" cy="286" r="5" fill="#ede6d6"/>
+  <circle cx="206" cy="283" r="5" fill="#ede6d6"/>
+  <circle cx="218" cy="286" r="5" fill="#ede6d6"/>
+  <!-- Head -->
+  <circle cx="166" cy="135" r="68" fill="#c5cdd4" stroke="#8d96a0" stroke-width="4"/>
+  <!-- Eyes -->
+  <circle cx="140" cy="126" r="12" fill="#222"/>
+  <circle cx="144" cy="122" r="4.5" fill="#fff"/>
+  <circle cx="194" cy="126" r="12" fill="#222"/>
+  <circle cx="198" cy="122" r="4.5" fill="#fff"/>
+  <!-- Eyebrows -->
+  <path d="M128 106 Q140 99 150 106" fill="none" stroke="#6e7781" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M184 106 Q194 99 206 106" fill="none" stroke="#6e7781" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Cheeks -->
+  <circle cx="122" cy="148" r="18" fill="url(#cheek)"/>
+  <circle cx="212" cy="148" r="18" fill="url(#cheek)"/>
+  <!-- Smile -->
+  <path d="M156 164 Q174 185 192 162 Z" fill="#d94e67" stroke="#8d3b4a" stroke-width="3"/>
+  <!-- Smartphone held by Ellie -->
+  <g transform="rotate(-11 88 210)">
+    <rect x="52" y="156" width="72" height="114" rx="14" fill="#22252a" stroke="#555" stroke-width="3"/>
+    <rect x="60" y="168" width="56" height="84" rx="6" fill="#e8f5ff"/>
+    <!-- Caller on Phone Screen -->
+    <path d="M68 252 Q88 224 108 252 Z" fill="#3b82f6"/>
+    <circle cx="88" cy="206" r="18" fill="#f7c8a0"/>
+    <path d="M70 202 Q74 183 92 185 Q106 187 106 202 Q96 193 84 195 Q74 196 70 202 Z" fill="#5c3a21"/>
+    <circle cx="82" cy="206" r="2.3" fill="#222"/>
+    <circle cx="94" cy="206" r="2.3" fill="#222"/>
+    <path d="M82 214 Q88 220 94 214" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="88" cy="260" r="4.5" fill="#444"/>
+  </g>
+  <!-- Trunk holding phone -->
+  <path d="M156 142 Q132 174 104 176 Q92 176 92 164 Q92 152 108 153 Q128 154 144 134" fill="#c5cdd4" stroke="#8d96a0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Right Hand holding phone -->
+  <ellipse cx="122" cy="218" rx="16" ry="13" fill="#c5cdd4" stroke="#8d96a0" stroke-width="3.5"/>
+</svg>`;
+
+const ellieDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ellieSvg.trim());
+document.querySelectorAll('.ellie-art').forEach(img => {
+  img.src = ellieDataUri;
+});
+
+/* ============================================================
    1. AUDIO & SPEECH ENGINE
    ============================================================ */
 const synth = window.speechSynthesis;
@@ -345,10 +423,10 @@ function getVoice(keywords) {
 
 function speak(text, isMale, onEnd) {
   if (!synth) { if(onEnd) onEnd(); return; }
-  synth.cancel(); // Stop current speech
+  synth.cancel();
   
   const utter = new SpeechSynthesisUtterance(text);
-  utter.pitch = isMale ? 0.8 : 1.3; // Deep for male, high for female/child
+  utter.pitch = isMale ? 0.8 : 1.3;
   utter.rate = 0.95;
   
   const voice = isMale ? getVoice(['male', 'daniel', 'alex']) : getVoice(['female', 'samantha', 'karen']);
@@ -361,16 +439,60 @@ function speak(text, isMale, onEnd) {
 
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
-function playTone(freq, dur=0.2, type='sine') {
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur=0.2, type='sine', vol=0.35) {
   try {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    ensureAudio();
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = type; osc.frequency.value = freq;
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
     osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+
+// Clear, loud instrument sounds for mobile speakers
+function playPianoChord() {
+  [523.25, 659.25, 783.99].forEach((freq, i) => {
+    setTimeout(() => playTone(freq, 0.65, 'triangle', 0.45), i * 55);
+  });
+}
+
+function playSaxophone() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(349.23, now);       // F4
+    osc.frequency.setValueAtTime(440.00, now + 0.16); // A4
+    osc.frequency.setValueAtTime(523.25, now + 0.32); // C5
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1400, now);
+
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.4, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.75);
   } catch(e) {}
 }
 
@@ -424,9 +546,8 @@ function showScreen(screen) {
   screen.style.display = 'flex';
 }
 
-// Start Button (Unlocks Audio)
 document.getElementById('startBtn').addEventListener('click', () => {
-  playTone(600, 0.1); // Init Audio Context
+  playTone(600, 0.12);
   setTimeout(() => playTone(800, 0.2), 100);
   setTimeout(() => {
     speak("Audio ready! Let's play!", false);
@@ -435,7 +556,6 @@ document.getElementById('startBtn').addEventListener('click', () => {
   }, 300);
 });
 
-// Lock Screen (Tap anywhere to unlock)
 lockScreen.addEventListener('click', () => {
   showScreen(homeScreen);
 });
@@ -460,18 +580,18 @@ function openActivity(type) {
     board.innerHTML = `
       <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">You are doing great!</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playTone(880,0.1);speak('Clap clap! Well done!', false)">👏<span>Clap</span></button>
-        <button class="board-btn" onclick="playTone(1046,0.1);speak('Yay! You are amazing!', false)">🌟<span>Yay</span></button>
-        <button class="board-btn" onclick="playTone(1318,0.1);speak('Big hug for you!', false)">🤗<span>Hug</span></button>
+        <button class="board-btn" onclick="playTone(880,0.12);speak('Clap clap! Well done!', false)">👏<span>Clap</span></button>
+        <button class="board-btn" onclick="playTone(1046,0.12);speak('Yay! You are amazing!', false)">🌟<span>Yay</span></button>
+        <button class="board-btn" onclick="playTone(1318,0.12);speak('Big hug for you!', false)">🤗<span>Hug</span></button>
       </div>`;
   } else if (type === 'lunchtime') {
     board.innerHTML = `
       <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">Yum-Yum Mode</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playTone(500,0.05,'sawtooth');speak('Apple! Crunch crunch!', false)">🍎<span>Apple</span></button>
-        <button class="board-btn" onclick="playTone(400,0.1);speak('Banana! Peel peel!', false)">🍌<span>Banana</span></button>
+        <button class="board-btn" onclick="playTone(500,0.08,'sawtooth');speak('Apple! Crunch crunch!', false)">🍎<span>Apple</span></button>
+        <button class="board-btn" onclick="playTone(400,0.12);speak('Banana! Peel peel!', false)">🍌<span>Banana</span></button>
         <button class="board-btn" onclick="playTone(300,0.2);speak('Milk! Slurp slurp!', false)">🥛<span>Milk</span></button>
-        <button class="board-btn" onclick="playTone(450,0.05,'sawtooth');speak('Carrot! Crunch!', false)">🥕<span>Carrot</span></button>
+        <button class="board-btn" onclick="playTone(450,0.08,'sawtooth');speak('Carrot! Crunch!', false)">🥕<span>Carrot</span></button>
       </div>`;
   } else if (type === 'arttime') {
     board.innerHTML = `
@@ -479,17 +599,17 @@ function openActivity(type) {
       <div class="board-grid">
         <div class="color-swatch" style="background:#4a90e2;" onclick="playTone(440,0.2);speak('Blue! Like the sky!', false)"></div>
         <div class="color-swatch" style="background:#7ed321;" onclick="playTone(494,0.2);speak('Green! Like grass!', false)"></div>
-        <div class="color-swatch" style="background:#f5a623;" onclick="playTone(523,0.2);speak('Yellow! Like the sun!', false)"></div>
+        <div class="color-swatch" style="background:#ffde22;" onclick="playTone(523,0.2);speak('Yellow! Like the sun!', false)"></div>
         <div class="color-swatch" style="background:#d0021b;" onclick="playTone(587,0.2);speak('Red! Like an apple!', false)"></div>
       </div>`;
   } else if (type === 'musictime') {
     board.innerHTML = `
       <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">Orchestra</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playTone(261,0.5,'triangle');speak('Piano!', false)">🎹<span>Piano</span></button>
-        <button class="board-btn" onclick="playTone(150,0.2,'sawtooth');speak('Drum!', false)">🥁<span>Drum</span></button>
-        <button class="board-btn" onclick="playTone(659,0.4,'square');speak('Xylophone!', false)">🎼<span>Xylophone</span></button>
-        <button class="board-btn" onclick="playTone(587,0.5);speak('Flute!', false)">🪈<span>Flute</span></button>
+        <button class="board-btn" onclick="playPianoChord();speak('Piano!', false)">🎹<span>Piano</span></button>
+        <button class="board-btn" onclick="playTone(150,0.25,'sawtooth',0.45);speak('Drum!', false)">🥁<span>Drum</span></button>
+        <button class="board-btn" onclick="playTone(784,0.4,'triangle',0.45);speak('Xylophone!', false)">🎼<span>Xylophone</span></button>
+        <button class="board-btn" onclick="playSaxophone();speak('Saxophone!', false)">🎷<span>Saxophone</span></button>
       </div>`;
   } else if (type === 'bedtimemode') {
     board.innerHTML = `
@@ -511,7 +631,6 @@ function startCall(contactKey) {
   currentCall = contact;
   callStep = 0;
   
-  // Set UI
   document.getElementById('callName').textContent = contact.name;
   document.getElementById('callAvatar').textContent = contact.emoji;
   document.getElementById('callAvatar').style.background = contact.color;
@@ -520,24 +639,20 @@ function startCall(contactKey) {
   document.getElementById('callNextBtn').style.display = 'none';
   document.getElementById('listeningBox').classList.remove('active');
   
-  // Play Ring Sound
   playTone(440, 0.5);
   setTimeout(() => playTone(440, 0.5), 600);
   
   showScreen(callScreen);
 
-  // Simulate connection delay
   setTimeout(() => {
     document.getElementById('callStatus').textContent = 'Connected';
-    playTone(880, 0.1); // Connected chime
+    playTone(880, 0.1);
     
-    // Build script
     const g = contact.greetings[Math.floor(Math.random()*contact.greetings.length)];
     const q = contact.questions[Math.floor(Math.random()*contact.questions.length)];
     const b = contact.goodbyes[Math.floor(Math.random()*contact.goodbyes.length)];
     callLines = [g, q, b];
     
-    // Speak Greeting
     document.getElementById('callDialog').textContent = g;
     speak(g, contact.isMale, () => {
       document.getElementById('callNextBtn').style.display = 'flex';
@@ -550,15 +665,11 @@ function advanceCall() {
   document.getElementById('callNextBtn').style.display = 'none';
   
   if (callStep === 0) {
-    // Move to Question
     callStep = 1;
     document.getElementById('callDialog').textContent = callLines[1];
     
     speak(callLines[1], currentCall.isMale, () => {
-      // After question, show listening state
       document.getElementById('listeningBox').classList.add('active');
-      
-      // Wait 5 seconds for child to answer
       callTimer = setTimeout(() => {
         document.getElementById('listeningBox').classList.remove('active');
         document.getElementById('callNextBtn').style.display = 'flex';
@@ -566,12 +677,10 @@ function advanceCall() {
     });
     
   } else if (callStep === 1) {
-    // Move to Goodbye
     callStep = 2;
     document.getElementById('callDialog').textContent = callLines[2];
     
     speak(callLines[2], currentCall.isMale, () => {
-      // Auto-end after goodbye speaks
       setTimeout(endCall, 1500);
     });
   }
@@ -579,8 +688,8 @@ function advanceCall() {
 
 function endCall() {
   clearTimeout(callTimer);
-  synth.cancel(); // Stop any talking
-  playTone(330, 0.3); // Disconnect sound
+  synth.cancel();
+  playTone(330, 0.3);
   currentCall = null;
   goHome();
 }
@@ -589,10 +698,10 @@ function endCall() {
 function updateTime() {
   const d = new Date();
   let h = d.getHours(), m = d.getMinutes();
-  document.getElementById('statusTime').textContent = `${h%12||12}:${m.toString().padStart(2,'0')} PM`;
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  document.getElementById('statusTime').textContent = `${h%12||12}:${m.toString().padStart(2,'0')} ${ampm}`;
 }
 updateTime(); setInterval(updateTime, 30000);
-
 </script>
 </body>
 </html>
