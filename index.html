@@ -12,7 +12,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
-    html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', 'Comic Neue', system-ui, sans-serif; touch-action: manipulation; background: #0a0a0f; }
+    html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Comic Neue', system-ui, sans-serif; touch-action: manipulation; background: #0a0a0f; }
     body { display: flex; justify-content: center; align-items: center; }
 
     /* ================= PHONE FRAME ================= */
@@ -28,120 +28,99 @@
     /* ================= STATUS BAR & NOTCH ================= */
     .status-bar {
       position: relative; z-index: 50; display: flex; justify-content: space-between; align-items: center;
-      padding: calc(var(--safe-top) + 6px) 22px 4px; font-size: 14px; font-weight: 700; color: #fff;
+      padding: calc(var(--safe-top) + 6px) 22px 4px; font-size: 14px; font-weight: 600; color: #fff;
       height: calc(32px + var(--safe-top)); flex-shrink: 0; pointer-events: none;
     }
     .notch { position: absolute; top: calc(var(--safe-top) + 4px); left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #000; border-radius: 20px; z-index: 60; pointer-events: none; }
 
     /* ================= APP SCREEN AREA ================= */
-    .app-viewport { flex: 1; position: relative; overflow: hidden; background: #7bc0f0; }
+    .app-viewport { flex: 1; position: relative; overflow: hidden; }
     .screen { position: absolute; inset: 0; display: none; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
     .screen.active { display: flex; }
 
-    /* ================= BACKGROUND STYLES (Clouds) ================= */
-    .bg-clouds {
-      position: absolute; inset: 0; pointer-events: none; z-index: 0;
-      background: linear-gradient(180deg, #5ab4f0 0%, #2a72d4 100%);
-    }
-    .cloud {
-      position: absolute; background: rgba(255,255,255,0.2); border-radius: 50%;
-      box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
-    }
-    .c1 { width: 150px; height: 100px; top: 10%; left: -20px; }
-    .c2 { width: 200px; height: 120px; top: 25%; right: -50px; }
-    .c3 { width: 120px; height: 80px; top: 45%; left: 10%; }
+    /* ================= AUDIO UNLOCK SCREEN ================= */
+    #startScreen { background: linear-gradient(180deg, #5ab4f0 0%, #2a72d4 100%); color: #fff; align-items: center; justify-content: center; text-align: center; padding: 20px; z-index: 200; }
+    .start-icon { font-size: 80px; animation: float 2s infinite; margin-bottom: 20px; }
+    .start-btn { background: #ffebcd; color: #2a72d4; border: none; padding: 18px 40px; border-radius: 30px; font-size: 1.2rem; font-weight: 800; margin-top: 30px; box-shadow: 0 6px 0 #c2a67a; cursor: pointer; }
+    .start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c2a67a; }
 
     /* ================= LOCK SCREEN ================= */
-    #lockScreen { align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; z-index: 10; }
-    .lock-ellie { font-size: 90px; animation: lockFloat 3s ease-in-out infinite; margin-bottom: 10px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
-    @keyframes lockFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .lock-title { font-size: 2.5rem; font-weight: 900; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.4), 0 0 20px #2a72d4; margin-bottom: 5px; }
-    .lock-sub { font-size: 1rem; color: #e0f0ff; font-weight: 600; margin-bottom: 30px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
-    .lock-btn { background: linear-gradient(180deg, #ffebcd, #e8cfa6); border: 3px solid #4a90e2; color: #2a72d4; border-radius: 30px; padding: 16px 40px; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 0 #1a5aaa; }
-    .lock-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1a5aaa; }
+    #lockScreen { background: linear-gradient(180deg, #5ab4f0 0%, #2a72d4 100%); align-items: center; justify-content: center; padding: 20px; text-align: center; cursor: pointer; z-index: 100; }
+    .lock-title { font-size: 2.5rem; font-weight: 900; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.3); margin-bottom: 5px; }
+    .lock-sub { font-size: 1rem; color: #e0f0ff; font-weight: 600; margin-bottom: 30px; }
+    .lock-btn { background: rgba(255,255,255,0.2); border: 2px solid #fff; color: #fff; border-radius: 30px; padding: 14px 40px; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-    /* ================= MAIN SCREEN (Recent Calls & Activities) ================= */
-    #homeScreen { z-index: 10; background: #f4f4f4; }
+    /* ================= HOME SCREEN (iOS Grid) ================= */
+    #homeScreen { background: url('https://www.transparenttextures.com/patterns/stardust.png'), linear-gradient(180deg, #5ab4f0 0%, #2a72d4 100%); background-blend-mode: overlay; z-index: 10; padding: 20px; }
     
-    /* Top Nav Bar */
-    .top-nav { background: #2a72d4; padding: calc(var(--safe-top) + 10px) 16px 12px; color: white; display: flex; flex-direction: column; gap: 10px; }
-    .top-nav-row { display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 36px; height: 36px; border-radius: 50%; background: #ccc; border: 2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:1.2rem;}
-    .search-bar { flex: 1; background: #fff; border-radius: 20px; height: 32px; display: flex; align-items: center; padding: 0 12px; color: #888; font-size: 0.9rem; }
-    .parent-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: #a3c9f9; text-transform: uppercase; letter-spacing: 0.5px; cursor:pointer;}
-    .dot { width: 8px; height: 8px; background: #4dd97a; border-radius: 50%; }
+    .home-widget { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .home-widget .w-icon { font-size: 2.5rem; }
+    .home-widget .w-text { color: #fff; font-weight: 600; font-size: 0.95rem; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
     
-    /* Tabs */
-    .nav-tabs { display: flex; justify-content: space-around; background: #4a26a6; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 10px 0; text-transform: uppercase; }
-    .nav-tabs span { cursor: pointer; padding-bottom: 2px; border-bottom: 2px solid transparent; }
-    .nav-tabs span.active { border-bottom-color: #ffebcd; }
+    .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+    .app-icon { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+    .app-icon:active .icon-box { transform: scale(0.9); }
+    .icon-box { width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; box-shadow: 0 8px 15px rgba(0,0,0,0.2); border: 2px solid rgba(255,255,255,0.5); transition: transform 0.1s; position: relative; }
+    .icon-box::after { content: ''; position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 50%); pointer-events: none; }
+    .app-label { color: #fff; font-size: 0.75rem; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.5); text-align: center; }
 
-    /* Home Content Area */
-    .home-content-wrapper { flex: 1; overflow-y: auto; background: #e8f4fa; }
-    .tab-pane { display: none; padding: 16px; }
-    .tab-pane.active { display: block; }
+    /* Icon Colors */
+    .bg-green { background: linear-gradient(145deg, #4cd964, #38b24b); }
+    .bg-pink { background: linear-gradient(145deg, #ff8fc7, #ff5c9e); }
+    .bg-blue { background: linear-gradient(145deg, #7ec4ff, #4a90e2); }
+    .bg-orange { background: linear-gradient(145deg, #ffc043, #ff9500); }
+    .bg-purple { background: linear-gradient(145deg, #b07eff, #7739d6); }
+    .bg-grey { background: linear-gradient(145deg, #8e8e93, #636366); }
+    .bg-teal { background: linear-gradient(145deg, #34c759, #1abc9c); }
 
-    /* --- MY CALLS TAB --- */
-    .recent-calls-header { background: #ffebcd; border-radius: 20px; text-align: center; padding: 8px; color: #2a72d4; font-weight: 800; font-size: 1.1rem; margin-bottom: 16px; border: 2px solid #4a90e2; box-shadow: 0 4px 0 #4a90e2; }
-    
-    .profile-ring-row { display: flex; justify-content: space-around; margin-bottom: 24px; }
-    .profile-ring { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
-    .ring-img { width: 70px; height: 70px; border-radius: 50%; border: 4px solid #ffebcd; box-shadow: 0 0 0 3px #4a90e2; background: #333; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-    .ring-name { background: #ffebcd; color: #2a72d4; font-weight: 800; font-size: 0.7rem; padding: 4px 12px; border-radius: 10px; border: 2px solid #4a90e2; }
+    /* ================= SUB SCREENS (Activities/Settings) ================= */
+    #activityScreen, #settingsScreen { background: #f4f4f4; z-index: 20; }
+    .nav-bar { display: flex; align-items: center; padding: calc(var(--safe-top) + 16px) 16px 16px; gap: 12px; background: #fff; border-bottom: 1px solid #ddd; }
+    .back-btn { background: #f0f0f0; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333; }
+    .nav-title { font-size: 1.2rem; font-weight: 700; color: #333; }
 
-    .character-calls-title { color: #4a26a6; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
-    
-    .call-list-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 3px solid #7bc0f0; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 0 #2a72d4; cursor: pointer; position: relative; overflow: hidden; }
-    .call-list-item::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px); pointer-events: none; }
-    .call-list-item:active { transform: translateY(4px); box-shadow: 0 0 0 #2a72d4; }
-    
-    .char-icon { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; background: #b292d4; box-shadow: inset 0 -4px 4px rgba(0,0,0,0.2); }
-    .char-info h3 { color: #2a72d4; font-size: 1rem; font-weight: 800; text-transform: uppercase; }
-    .char-info p { color: #888; font-size: 0.75rem; font-weight: 600; }
-
-    /* --- ACTIVITIES TAB --- */
-    .activities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .activity-card { background: #fff; border-radius: 16px; padding: 16px; text-align: center; border: 3px solid #ffebcd; box-shadow: 0 4px 0 #4a90e2; cursor: pointer; transition: transform 0.1s; }
-    .activity-card:active { transform: translateY(4px); box-shadow: 0 0 0 #4a90e2; }
-    .activity-icon { font-size: 2.5rem; margin-bottom: 8px; }
-    .activity-title { font-weight: 800; color: #2a72d4; font-size: 1rem; }
-
-    /* ================= ACTIVITY DETAIL SCREENS ================= */
-    .sub-screen-header { display: flex; align-items: center; padding: calc(var(--safe-top) + 16px) 16px 16px; gap: 12px; color: #fff; z-index: 10; }
-    .back-btn { background: rgba(255,255,255,0.2); border: none; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .sub-title { font-size: 1.4rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-
-    .activity-panel { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; z-index: 10; }
-    .activity-board { background: rgba(255,255,255,0.9); border-radius: 24px; padding: 20px; width: 100%; border: 4px solid #ffebcd; box-shadow: 0 8px 30px rgba(0,0,0,0.2); text-align: center; }
+    .activity-content { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .activity-board { background: #fff; border-radius: 24px; padding: 24px; width: 100%; border: 3px solid #e0e0e0; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
     .board-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 20px; }
-    
-    .board-btn { width: 80px; height: 80px; border-radius: 20px; border: none; background: #f0f8ff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 0 #b0c4de; border: 2px solid #fff; }
-    .board-btn:active { transform: translateY(4px); box-shadow: 0 0 0 #b0c4de; }
-    .board-btn span { font-size: 0.75rem; font-weight: 700; color: #2a72d4; margin-top: 4px; }
-
+    .board-btn { width: 80px; height: 80px; border-radius: 20px; border: none; background: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; box-shadow: 0 4px 0 #ccc; border: 2px solid #fff; }
+    .board-btn:active { transform: translateY(4px); box-shadow: none; }
+    .board-btn span { font-size: 0.75rem; font-weight: 700; color: #333; margin-top: 4px; }
     .color-swatch { width: 70px; height: 70px; border-radius: 20px; box-shadow: 0 4px 0 rgba(0,0,0,0.2); border: 3px solid #fff; cursor: pointer; }
-    .color-swatch:active { transform: scale(0.95); }
 
-    /* ================= CALL SCREEN (Ellie) ================= */
-    .ellie-call-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-    .ellie-big-avatar { width: 160px; height: 160px; border-radius: 50%; background: #fff; border: 6px solid #4a90e2; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; font-size: 6rem; margin-bottom: 20px; animation: callFloat 2s infinite; }
-    @keyframes callFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .call-text { font-size: 1.5rem; font-weight: 800; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
-    .dialog-box { background: rgba(255,255,255,0.9); border-radius: 20px; padding: 20px; font-size: 1.1rem; font-weight: 700; color: #2a72d4; text-align: center; width: 100%; margin-bottom: 20px; border: 3px solid #ffebcd; }
-
-    /* ================= PARENT SETTINGS SCREEN ================= */
-    #settingsScreen { background: #f4f4f4; z-index: 10; }
+    /* Settings List */
     .settings-list { background: #fff; margin: 16px; border-radius: 12px; overflow: hidden; }
     .settings-item { display: flex; align-items: center; padding: 16px; border-bottom: 1px solid #eee; font-size: 1rem; color: #333; }
     .settings-item:last-child { border-bottom: none; }
     .settings-icon { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-right: 16px; color: #fff; font-size: 1.2rem; }
-    .settings-text { flex: 1; font-weight: 500; }
-    .toggle { width: 50px; height: 30px; background: #4cd964; border-radius: 15px; position: relative; box-shadow: inset 0 0 5px rgba(0,0,0,0.1); }
-    .toggle::after { content: ''; position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; background: #fff; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .toggle { width: 50px; height: 30px; background: #4cd964; border-radius: 15px; position: relative; }
+    .toggle::after { content: ''; position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; background: #fff; border-radius: 50%; }
     .toggle.off { background: #e5e5ea; }
     .toggle.off::after { right: 22px; }
 
-    .hidden { display: none !important; }
+    /* ================= CALL SCREEN ================= */
+    #callScreen { background: #1c1c1e; color: #fff; z-index: 300; transition: background 0.3s; }
+    
+    .call-header { text-align: center; padding-top: calc(var(--safe-top) + 40px); }
+    .call-status { font-size: 0.9rem; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+    .call-name { font-size: 2.5rem; font-weight: 700; margin-top: 8px; }
+    
+    .call-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    .call-avatar { width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 4px solid rgba(255,255,255,0.2); margin-bottom: 20px; }
+    .dialog-box { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; font-size: 1.2rem; font-weight: 600; text-align: center; width: 100%; border: 1px solid rgba(255,255,255,0.1); min-height: 90px; display: flex; align-items: center; justify-content: center; }
+    
+    .call-actions { padding: 20px 20px calc(var(--safe-bottom) + 40px); display: flex; justify-content: center; gap: 40px; }
+    .call-btn { width: 70px; height: 70px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.3); color: #fff; }
+    .call-btn:active { transform: scale(0.95); }
+    .btn-end { background: #ff3b30; }
+    .btn-next { background: #34c759; }
+
+    /* Listening Indicator */
+    .listening-box { display: none; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px; }
+    .listening-box.active { display: flex; }
+    .pulse-ring { width: 20px; height: 20px; background: #34c759; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(52, 199, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); } }
+
   </style>
 </head>
 <body>
@@ -150,209 +129,150 @@
   <div class="status-bar">
     <span class="time" id="statusTime">3:45 PM</span>
     <div class="notch"></div>
-    <div class="notch-icons"><span>📶</span><span>📡</span><span>🔋 89%</span></div>
+    <div class="notch-icons"><span>📶</span><span>📡</span><span>🔋</span></div>
   </div>
 
   <div class="app-viewport">
     
-    <!-- GLOBAL BACKGROUND -->
-    <div class="bg-clouds" id="globalBg">
-      <div class="cloud c1"></div>
-      <div class="cloud c2"></div>
-      <div class="cloud c3"></div>
+    <!-- ============ 1. START / AUDIO UNLOCK ============ -->
+    <div id="startScreen" class="screen active">
+      <div class="start-icon">🐘</div>
+      <h1 style="font-size:2rem; margin-bottom:10px;">My1stCall</h1>
+      <p style="font-size:1.1rem; opacity:0.8; margin-bottom:30px;">Tap below to turn on voices and start playing.</p>
+      <button class="start-btn" id="startBtn">▶️ Start Game</button>
     </div>
 
-    <!-- ============ LOCK SCREEN ============ -->
-    <div id="lockScreen" class="screen active">
-      <div class="lock-ellie">🐘</div>
+    <!-- ============ 2. LOCK SCREEN ============ -->
+    <div id="lockScreen" class="screen" style="display:none;">
+      <div style="font-size:80px; margin-bottom:20px;">🐘</div>
       <div class="lock-title">My1stCall</div>
-      <div class="lock-sub">Your friendly phone buddy for learning and play!</div>
-      <button class="lock-btn" id="unlockBtn">Unlock Phone</button>
+      <div class="lock-sub">Tap anywhere to unlock</div>
     </div>
 
-    <!-- ============ HOME SCREEN ============ -->
-    <div id="homeScreen" class="screen">
-      <!-- Top Nav -->
-      <div class="top-nav">
-        <div class="top-nav-row">
-          <div class="avatar">👩</div>
-          <div class="search-bar">| Search_</div>
-          <div style="font-size:1.2rem;">☰</div>
-        </div>
-        <div class="parent-toggle" id="parentModeBtn">
-          <div class="dot"></div> PARENT MODE
-        </div>
-      </div>
+    <!-- ============ 3. HOME SCREEN (APP GRID) ============ -->
+    <div id="homeScreen" class="screen" style="display:none;">
       
-      <!-- Tabs (Now includes Activities) -->
-      <div class="nav-tabs">
-        <span class="tab-btn active" data-target="tab-calls">MY CALLS</span>
-        <span class="tab-btn" data-target="tab-activities">ACTIVITIES</span>
-        <span>HISTORY</span>
-        <span>ABOUT</span>
+      <div class="home-widget">
+        <div class="w-icon">🐘</div>
+        <div class="w-text">Hi! I'm Ellie. Tap a person to call, or pick an activity!</div>
       </div>
 
-      <!-- Content Wrapper -->
-      <div class="home-content-wrapper">
-        
-        <!-- TAB 1: MY CALLS -->
-        <div id="tab-calls" class="tab-pane active">
-          <div class="recent-calls-header">Recent Calls</div>
-          
-          <div class="profile-ring-row">
-            <div class="profile-ring" onclick="startCall('mom')">
-              <div class="ring-img" style="border-color:#ffb3d9">👩</div>
-              <div class="ring-name">MOMMY</div>
-            </div>
-            <div class="profile-ring" onclick="startCall('dad')">
-              <div class="ring-img" style="border-color:#a3d9ff">👨</div>
-              <div class="ring-name">DADDY</div>
-            </div>
-            <div class="profile-ring" onclick="startCall('grandma')">
-              <div class="ring-img" style="border-color:#c9a3ff">👵</div>
-              <div class="ring-name">GRANDMA</div>
-            </div>
-          </div>
-
-          <div class="character-calls-title">RECENT CHARACTER CALLS</div>
-
-          <div class="call-list-item" onclick="startCall('uncle')">
-            <div class="char-icon" style="background:#4dd97a;">🧔</div>
-            <div class="char-info">
-              <h3>Call Uncle</h3>
-              <p>Ready for some fun?</p>
-            </div>
-          </div>
-
-          <div class="call-list-item" onclick="startCall('aunt')">
-            <div class="char-icon" style="background:#ffd97a;">👩‍🦰</div>
-            <div class="char-info">
-              <h3>Call Auntie</h3>
-              <p>What's up, superstar?</p>
-            </div>
-          </div>
-
-          <div class="call-list-item" onclick="startCall('grandpa')">
-            <div class="char-icon" style="background:#7ee8a3;">👴</div>
-            <div class="char-info">
-              <h3>Call Grandpa</h3>
-              <p>How's my little buddy?</p>
-            </div>
-          </div>
+      <div class="app-grid">
+        <!-- Calls -->
+        <div class="app-icon" onclick="startCall('mom')">
+          <div class="icon-box bg-pink">👩</div>
+          <div class="app-label">Mommy</div>
+        </div>
+        <div class="app-icon" onclick="startCall('dad')">
+          <div class="icon-box bg-blue">👨</div>
+          <div class="app-label">Daddy</div>
+        </div>
+        <div class="app-icon" onclick="startCall('grandma')">
+          <div class="icon-box bg-purple">👵</div>
+          <div class="app-label">Grandma</div>
+        </div>
+        <div class="app-icon" onclick="startCall('grandpa')">
+          <div class="icon-box bg-green">👴</div>
+          <div class="app-label">Grandpa</div>
+        </div>
+        <div class="app-icon" onclick="startCall('aunt')">
+          <div class="icon-box bg-orange">👩‍🦰</div>
+          <div class="app-label">Auntie</div>
+        </div>
+        <div class="app-icon" onclick="startCall('uncle')">
+          <div class="icon-box bg-teal">🧔</div>
+          <div class="app-label">Uncle</div>
         </div>
 
-        <!-- TAB 2: ACTIVITIES -->
-        <div id="tab-activities" class="tab-pane">
-          <div class="recent-calls-header">Learning Time</div>
-          
-          <div class="activities-grid">
-            <div class="activity-card" onclick="openActivity('playtime')">
-              <div class="activity-icon">🧸</div>
-              <div class="activity-title">Play Time</div>
-            </div>
-            <div class="activity-card" onclick="openActivity('lunchtime')">
-              <div class="activity-icon">🥪</div>
-              <div class="activity-title">Lunch Time</div>
-            </div>
-            <div class="activity-card" onclick="openActivity('arttime')">
-              <div class="activity-icon">🎨</div>
-              <div class="activity-title">Art Time</div>
-            </div>
-            <div class="activity-card" onclick="openActivity('musictime')">
-              <div class="activity-icon">🎵</div>
-              <div class="activity-title">Music Time</div>
-            </div>
-            <div class="activity-card" onclick="openActivity('bedtimemode')">
-              <div class="activity-icon">🌙</div>
-              <div class="activity-title">Bedtime</div>
-            </div>
-            <div class="activity-card" onclick="startCall('ellie')">
-              <div class="activity-icon">🐘</div>
-              <div class="activity-title">Ellie's Chat</div>
-            </div>
-          </div>
+        <!-- Activities -->
+        <div class="app-icon" onclick="openActivity('playtime')">
+          <div class="icon-box bg-pink">🧸</div>
+          <div class="app-label">Play Time</div>
         </div>
-
+        <div class="app-icon" onclick="openActivity('lunchtime')">
+          <div class="icon-box bg-orange">🥪</div>
+          <div class="app-label">Lunch Time</div>
+        </div>
+        <div class="app-icon" onclick="openActivity('arttime')">
+          <div class="icon-box bg-blue">🎨</div>
+          <div class="app-label">Art Time</div>
+        </div>
+        <div class="app-icon" onclick="openActivity('musictime')">
+          <div class="icon-box bg-purple">🎵</div>
+          <div class="app-label">Music Time</div>
+        </div>
+        <div class="app-icon" onclick="openActivity('bedtimemode')">
+          <div class="icon-box bg-grey">🌙</div>
+          <div class="app-label">Bedtime</div>
+        </div>
+        <div class="app-icon" onclick="showScreen(settingsScreen)">
+          <div class="icon-box bg-grey">⚙️</div>
+          <div class="app-label">Settings</div>
+        </div>
       </div>
     </div>
 
-    <!-- ============ ACTIVITY SCREEN ============ -->
+    <!-- ============ 4. ACTIVITY SCREEN ============ -->
     <div id="activityScreen" class="screen">
-      <div class="sub-screen-header">
-        <button class="back-btn" onclick="showScreen(homeScreen)">←</button>
-        <div class="sub-title" id="activityTitle">Activity</div>
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goHome()">←</button>
+        <div class="nav-title" id="activityTitle">Activity</div>
       </div>
-      <div class="activity-panel">
-        <div class="activity-board" id="activityBoard">
-          <!-- Injected via JS -->
-        </div>
+      <div class="activity-content">
+        <div class="activity-board" id="activityBoard"></div>
       </div>
     </div>
 
-    <!-- ============ CALL SCREEN ============ -->
-    <div id="callScreen" class="screen">
-      <div class="sub-screen-header">
-        <button class="back-btn" id="endCallTopBtn">✕</button>
-        <div class="sub-title">Talking with <span id="callNameTop">Ellie</span>!</div>
-      </div>
-      
-      <div class="ellie-call-container">
-        <div class="ellie-big-avatar" id="callAvatar">🐘</div>
-        <div class="call-text" id="callNameDisplay">TALKING WITH ELLIE!</div>
-        <div class="dialog-box" id="callDialog">Hello! I'm so happy you called!</div>
-      </div>
-
-      <div style="padding: 0 20px 30px; z-index: 10;">
-        <div style="background: rgba(0,0,0,0.2); border-radius: 16px; padding: 16px;">
-          <div style="color: white; font-weight: 800; margin-bottom: 12px; font-size: 0.9rem;">CALL CONTROL</div>
-          <div style="background: #fff; height: 36px; border-radius: 18px; display: flex; align-items: center; padding: 0 16px; margin-bottom: 10px;">
-            <div style="flex:1; font-size:0.8rem; color:#888;">Volume</div>
-            <div style="width: 20px; height: 20px; background: #1abc9c; border-radius: 50%;"></div>
-          </div>
-          <div style="background: #fff; height: 36px; border-radius: 18px; display: flex; align-items: center; padding: 0 16px;">
-            <div style="flex:1; font-size:0.8rem; color:#888;">Next / Answer</div>
-            <div style="width: 20px; height: 20px; background: #1abc9c; border-radius: 50%; cursor: pointer;" id="callNextBtn"></div>
-          </div>
-        </div>
-        <button class="lock-btn" style="width: 100%; margin-top: 16px; background: #ff4d4d; border-color: #aa1a1a; color: white;" id="callEndBtn">END CALL</button>
-      </div>
-    </div>
-
-    <!-- ============ PARENT SETTINGS SCREEN ============ -->
+    <!-- ============ 5. SETTINGS SCREEN ============ -->
     <div id="settingsScreen" class="screen">
-      <div class="top-nav" style="padding-bottom: 10px;">
-        <div class="top-nav-row">
-          <button class="back-btn" onclick="showScreen(homeScreen)" style="width:32px; height:32px; background:rgba(255,255,255,0.2);">←</button>
-          <div style="font-weight:800; font-size:1.1rem;">Parent Settings</div>
-        </div>
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goHome()">←</button>
+        <div class="nav-title">Parent Settings</div>
       </div>
-      
       <div class="settings-list">
         <div class="settings-item">
           <div class="settings-icon" style="background:#007aff;">📍</div>
-          <div class="settings-text">Location</div>
+          <div style="flex:1;">Location</div>
           <div style="color:#888; font-size:0.9rem;">While Using ></div>
         </div>
         <div class="settings-item">
           <div class="settings-icon" style="background:#8e8e93;">👤</div>
-          <div class="settings-text">Contacts</div>
+          <div style="flex:1;">Contacts</div>
           <div class="toggle off"></div>
         </div>
         <div class="settings-item">
           <div class="settings-icon" style="background:#ff9500;">🖼️</div>
-          <div class="settings-text">Photos</div>
+          <div style="flex:1;">Photos</div>
           <div class="toggle"></div>
         </div>
         <div class="settings-item">
           <div class="settings-icon" style="background:#8e8e93;">📷</div>
-          <div class="settings-text">Camera</div>
+          <div style="flex:1;">Camera</div>
           <div class="toggle"></div>
         </div>
-        <div class="settings-item">
-          <div class="settings-icon" style="background:#8e8e93;">🔔</div>
-          <div class="settings-text">Notifications</div>
-          <div style="color:#888; font-size:0.9rem;">></div>
+      </div>
+    </div>
+
+    <!-- ============ 6. CALL SCREEN ============ -->
+    <div id="callScreen" class="screen">
+      <div class="call-header">
+        <div class="call-status" id="callStatus">Calling...</div>
+        <div class="call-name" id="callName">Mommy</div>
+      </div>
+      
+      <div class="call-body">
+        <div class="call-avatar" id="callAvatar" style="background:#ff8fc7">👩</div>
+        <div class="dialog-box" id="callDialog">...</div>
+        
+        <div class="listening-box" id="listeningBox">
+          <div class="pulse-ring"></div>
+          <div style="font-size:0.8rem; font-weight:700; color:#34c759; letter-spacing:1px;">LISTENING...</div>
         </div>
+      </div>
+
+      <div class="call-actions">
+        <button class="call-btn btn-end" onclick="endCall()">✕</button>
+        <button class="call-btn btn-next" id="callNextBtn" onclick="advanceCall()" style="display:none;">💬</button>
       </div>
     </div>
 
@@ -361,276 +281,268 @@
 
 <script>
 /* ============================================================
-   VOICE ENGINE & AUDIO
+   1. AUDIO & SPEECH ENGINE
    ============================================================ */
 const synth = window.speechSynthesis;
-let allVoices = [];
-let speechUnlocked = false;
+let voices = [];
+let isAudioReady = false;
 
-function loadVoices() { allVoices = synth ? synth.getVoices() : []; }
+function loadVoices() {
+  if (synth) voices = synth.getVoices();
+}
 if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 
-function pickVoice(hint) {
-  if (!allVoices.length) return null;
-  const langVoices = allVoices.filter(v => /^en/i.test(v.lang));
-  const pool = langVoices.length ? langVoices : allVoices;
-  if (hint.keywords) {
-    for (const kw of hint.keywords) {
-      const match = pool.find(v => v.name.toLowerCase().includes(kw));
-      if (match) return match;
-    }
+function getVoice(keywords) {
+  if (!voices.length) return null;
+  const enVoices = voices.filter(v => v.lang.startsWith('en'));
+  for (let kw of keywords) {
+    const match = enVoices.find(v => v.name.toLowerCase().includes(kw));
+    if (match) return match;
   }
-  return pool[hint.index % pool.length] || null;
+  return enVoices[0] || voices[0];
 }
 
-function speakAs(char, text, onEnd) {
-  if (!synth) { if (onEnd) onEnd(); return; }
-  synth.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.pitch = char.pitch ?? 1;
-  utter.rate = char.rate ?? 1;
-  const voice = pickVoice({ keywords: char.keywords, index: char.voiceIndex ?? 0 });
-  if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+function speak(text, isMale, onEnd) {
+  if (!synth) { if(onEnd) onEnd(); return; }
+  synth.cancel(); // Stop current speech
   
-  utter.onend = () => { if (onEnd) onEnd(); };
-  utter.onerror = () => { if (onEnd) onEnd(); };
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.pitch = isMale ? 0.8 : 1.3; // Deep for male, high for female/child
+  utter.rate = 0.95;
+  
+  const voice = isMale ? getVoice(['male', 'daniel', 'alex']) : getVoice(['female', 'samantha', 'karen']);
+  if (voice) utter.voice = voice;
+
+  utter.onend = () => { if(onEnd) onEnd(); };
+  utter.onerror = () => { if(onEnd) onEnd(); };
   synth.speak(utter);
 }
 
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
-function initAudio() { if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
-function playTone(freq, duration = 0.15, type = 'sine', vol = 0.1) {
+function playTone(freq, dur=0.2, type='sine') {
   try {
-    initAudio(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = type; osc.frequency.value = freq; gain.gain.value = vol;
-    osc.connect(gain); gain.connect(audioCtx.destination); osc.start();
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {}
-}
-function playCrunch() {
-  try {
-    initAudio(); const now = audioCtx.currentTime;
-    for (let i = 0; i < 4; i++) {
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'sawtooth'; osc.frequency.value = 200 + Math.random() * 300; gain.gain.value = 0.08;
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now + i * 0.08); gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.12);
-      osc.stop(now + i * 0.08 + 0.12);
-    }
-  } catch (e) {}
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
 }
 
 /* ============================================================
-   DATA
+   2. DATA
    ============================================================ */
-const ellieVoice = { displayName: 'Ellie', pitch: 1.35, rate: 0.92, keywords: ['female', 'samantha'] };
-
 const familyData = {
-  ellie: { name: 'Ellie', emoji: '🐘', voice: ellieVoice, greetings: ["Hello! I'm so happy you called!"], questions: ["What is your favorite color?"], goodbyes: ["Bye-bye! Keep learning!"] },
-  mom: {
-    name: 'Mommy', emoji: '👩', voice: { displayName: 'Mommy', pitch: 1.25, rate: 0.95, keywords: ['female'] },
+  mom: { name: 'Mommy', emoji: '👩', color: '#ff8fc7', isMale: false,
     greetings: ["Oh, hello my sweet baby!","Hi there, my little one! Mommy loves you!"],
     questions: ["How are you today? Are you having a good time?","What are you doing? Are you playing with your toys?"],
-    goodbyes: ["Bye-bye, my love! Mommy will see you soon!","I love you so much! Have a wonderful day!"]
-  },
-  dad: {
-    name: 'Daddy', emoji: '👨', voice: { displayName: 'Daddy', pitch: 0.82, rate: 0.95, keywords: ['male'] },
+    goodbyes: ["Bye-bye, my love! Mommy will see you soon!","I love you so much! Have a wonderful day!"] },
+  dad: { name: 'Daddy', emoji: '👨', color: '#7ec4ff', isMale: true,
     greetings: ["Hey there, buddy! Daddy's here!","Big hello from Daddy! How are you?"],
     questions: ["Are you ready for some fun? What are you up to?","Daddy's thinking about you! Are you giggling today?"],
-    goodbyes: ["Bye-bye, little one! Daddy loves you!","Give Daddy a high-five! Talk soon!"]
-  },
-  grandma: {
-    name: 'Grandma', emoji: '👵', voice: { displayName: 'Grandma', pitch: 1.15, rate: 0.82, keywords: ['female'] },
+    goodbyes: ["Bye-bye, little one! Daddy loves you!","Give Daddy a high-five! Talk soon!"] },
+  grandma: { name: 'Grandma', emoji: '👵', color: '#b07eff', isMale: false,
     greetings: ["Oh, hello my precious one! It's Grandma!","Hello, my little angel!"],
     questions: ["How's my little darling doing today? Are you smiling?","Grandma is sending you lots of love! Are you feeling happy?"],
-    goodbyes: ["Bye-bye, my love! Grandma sends you a big kiss!","Sweet dreams, little one. Grandma loves you!"]
-  },
-  grandpa: {
-    name: 'Grandpa', emoji: '👴', voice: { displayName: 'Grandpa', pitch: 0.72, rate: 0.85, keywords: ['male'] },
+    goodbyes: ["Bye-bye, my love! Grandma sends you a big kiss!","Sweet dreams, little one. Grandma loves you!"] },
+  grandpa: { name: 'Grandpa', emoji: '👴', color: '#4cd964', isMale: true,
     greetings: ["Well, hello there, my little friend! It's Grandpa!","Hey, partner! Ready for some fun?"],
     questions: ["How's my little buddy doing today? Are you having a great time?","Grandpa's thinking of you! Are you being strong and brave?"],
-    goodbyes: ["Bye for now, little one! Grandpa loves you!","Give Grandpa a wave! Talk to you later!"]
-  },
-  aunt: {
-    name: 'Auntie', emoji: '👩‍🦰', voice: { displayName: 'Auntie', pitch: 1.4, rate: 1.1, keywords: ['female'] },
+    goodbyes: ["Bye for now, little one! Grandpa loves you!","Give Grandpa a wave! Talk to you later!"] },
+  aunt: { name: 'Auntie', emoji: '👩‍🦰', color: '#ffc043', isMale: false,
     greetings: ["Hey, you! What's up, superstar?","Woohoo! A call from you! Hello!"],
     questions: ["What's the latest? Are you being super silly today?","Are you dancing? Show me your best moves!"],
-    goodbyes: ["See ya, rockstar! Auntie loves you!","Big air hug! Bye for now!"]
-  },
-  uncle: {
-    name: 'Uncle', emoji: '🧔', voice: { displayName: 'Uncle', pitch: 0.9, rate: 1.08, keywords: ['male'] },
+    goodbyes: ["See ya, rockstar! Auntie loves you!","Big air hug! Bye for now!"] },
+  uncle: { name: 'Uncle', emoji: '🧔', color: '#34c759', isMale: true,
     greetings: ["Yo! Who's this awesome caller? It's Uncle!","Hey, little legend! How are you doing?"],
     questions: ["What kind of mischief are you getting into today?","Uncle's thinking about you! Are you making everyone laugh?"],
-    goodbyes: ["Catch you later, all the best! Uncle loves ya!","Stay awesome, kiddo!"]
-  }
+    goodbyes: ["Catch you later, all the best! Uncle loves ya!","Stay awesome, kiddo!"] }
 };
 
 /* ============================================================
-   UI LOGIC
+   3. STATE & UI NAVIGATION
    ============================================================ */
-let currentContact = null;
+let currentCall = null;
 let callLines = [];
-let currentStep = 0;
-let isPaused = false;
+let callStep = 0;
+let callTimer = null;
+
+const startScreen = document.getElementById('startScreen');
+const lockScreen = document.getElementById('lockScreen');
+const homeScreen = document.getElementById('homeScreen');
+const activityScreen = document.getElementById('activityScreen');
+const settingsScreen = document.getElementById('settingsScreen');
+const callScreen = document.getElementById('callScreen');
 
 function showScreen(screen) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  screen.classList.add('active');
-  document.getElementById('globalBg').style.display = (screen.id === 'homeScreen' || screen.id === 'settingsScreen') ? 'none' : 'block';
+  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+  screen.style.display = 'flex';
 }
 
-function unlockSpeech() {
-  if (speechUnlocked) return;
-  speechUnlocked = true;
-  initAudio();
-  const warm = new SpeechSynthesisUtterance(' ');
-  warm.volume = 0.01; synth.speak(warm);
-}
+// Start Button (Unlocks Audio)
+document.getElementById('startBtn').addEventListener('click', () => {
+  playTone(600, 0.1); // Init Audio Context
+  setTimeout(() => playTone(800, 0.2), 100);
+  setTimeout(() => {
+    speak("Audio ready! Let's play!", false);
+    isAudioReady = true;
+    showScreen(lockScreen);
+  }, 300);
+});
 
-document.getElementById('unlockBtn').addEventListener('click', () => {
-  unlockSpeech();
+// Lock Screen (Tap anywhere to unlock)
+lockScreen.addEventListener('click', () => {
   showScreen(homeScreen);
 });
 
-document.getElementById('parentModeBtn').addEventListener('click', () => {
-  showScreen(settingsScreen);
-});
+function goHome() {
+  showScreen(homeScreen);
+}
 
-/* --- TAB LOGIC --- */
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    // Reset tabs
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    // Activate selected
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.target).classList.add('active');
-  });
-});
-
-/* --- ACTIVITY LOGIC --- */
+/* ============================================================
+   4. ACTIVITIES
+   ============================================================ */
 function openActivity(type) {
-  unlockSpeech();
   const titleMap = {
     playtime: '🧸 Play Time', lunchtime: '🥪 Lunch Time',
     arttime: '🎨 Art Time', musictime: '🎵 Music Time',
     bedtimemode: '🌙 Bedtime'
   };
-  document.getElementById('activityTitle').textContent = titleMap[type] || 'Activity';
-  
+  document.getElementById('activityTitle').textContent = titleMap[type];
   const board = document.getElementById('activityBoard');
   
   if (type === 'playtime') {
     board.innerHTML = `
-      <div style="font-size:1.2rem; font-weight:800; color:#4a26a6; margin-bottom:10px;">You are doing great!</div>
+      <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">You are doing great!</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playTone(880,0.2);speakAs(ellieVoice,'Clap clap! Well done!')">👏<span>Clap</span></button>
-        <button class="board-btn" onclick="playTone(1046,0.2);speakAs(ellieVoice,'Yay! You are amazing!')">🌟<span>Yay</span></button>
-        <button class="board-btn" onclick="playTone(1318,0.2);speakAs(ellieVoice,'Big hug for you!')">🤗<span>Hug</span></button>
+        <button class="board-btn" onclick="playTone(880,0.1);speak('Clap clap! Well done!', false)">👏<span>Clap</span></button>
+        <button class="board-btn" onclick="playTone(1046,0.1);speak('Yay! You are amazing!', false)">🌟<span>Yay</span></button>
+        <button class="board-btn" onclick="playTone(1318,0.1);speak('Big hug for you!', false)">🤗<span>Hug</span></button>
       </div>`;
   } else if (type === 'lunchtime') {
     board.innerHTML = `
-      <div style="font-size:1.2rem; font-weight:800; color:#4a26a6; margin-bottom:10px;">Yum-Yum Mode</div>
+      <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">Yum-Yum Mode</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playCrunch();speakAs(ellieVoice,'Apple! Crunch crunch!')">🍎<span>Apple</span></button>
-        <button class="board-btn" onclick="playTone(400,0.3,'triangle');speakAs(ellieVoice,'Banana! Peel peel!')">🍌<span>Banana</span></button>
-        <button class="board-btn" onclick="playTone(300,0.4,'sine');speakAs(ellieVoice,'Milk! Slurp slurp!')">🥛<span>Milk</span></button>
-        <button class="board-btn" onclick="playCrunch();speakAs(ellieVoice,'Carrot! Crunch!')">🥕<span>Carrot</span></button>
+        <button class="board-btn" onclick="playTone(500,0.05,'sawtooth');speak('Apple! Crunch crunch!', false)">🍎<span>Apple</span></button>
+        <button class="board-btn" onclick="playTone(400,0.1);speak('Banana! Peel peel!', false)">🍌<span>Banana</span></button>
+        <button class="board-btn" onclick="playTone(300,0.2);speak('Milk! Slurp slurp!', false)">🥛<span>Milk</span></button>
+        <button class="board-btn" onclick="playTone(450,0.05,'sawtooth');speak('Carrot! Crunch!', false)">🥕<span>Carrot</span></button>
       </div>`;
   } else if (type === 'arttime') {
     board.innerHTML = `
-      <div style="font-size:1.2rem; font-weight:800; color:#4a26a6; margin-bottom:10px;">Color Wheel</div>
+      <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">Color Wheel</div>
       <div class="board-grid">
-        <div class="color-swatch" style="background:#4a90e2;" onclick="playTone(440,0.3);speakAs(ellieVoice,'Blue! Like the sky!')"></div>
-        <div class="color-swatch" style="background:#7ed321;" onclick="playTone(494,0.3);speakAs(ellieVoice,'Green! Like grass!')"></div>
-        <div class="color-swatch" style="background:#f5a623;" onclick="playTone(523,0.3);speakAs(ellieVoice,'Yellow! Like the sun!')"></div>
-        <div class="color-swatch" style="background:#d0021b;" onclick="playTone(587,0.3);speakAs(ellieVoice,'Red! Like an apple!')"></div>
+        <div class="color-swatch" style="background:#4a90e2;" onclick="playTone(440,0.2);speak('Blue! Like the sky!', false)"></div>
+        <div class="color-swatch" style="background:#7ed321;" onclick="playTone(494,0.2);speak('Green! Like grass!', false)"></div>
+        <div class="color-swatch" style="background:#f5a623;" onclick="playTone(523,0.2);speak('Yellow! Like the sun!', false)"></div>
+        <div class="color-swatch" style="background:#d0021b;" onclick="playTone(587,0.2);speak('Red! Like an apple!', false)"></div>
       </div>`;
   } else if (type === 'musictime') {
     board.innerHTML = `
-      <div style="font-size:1.2rem; font-weight:800; color:#4a26a6; margin-bottom:10px;">Orchestra</div>
+      <div style="font-size:1.2rem; font-weight:800; color:#333; margin-bottom:20px;">Orchestra</div>
       <div class="board-grid">
-        <button class="board-btn" onclick="playTone(261,0.5,'triangle');speakAs(ellieVoice,'Piano!')">🎹<span>Piano</span></button>
-        <button class="board-btn" onclick="playTone(150,0.2,'sawtooth');speakAs(ellieVoice,'Drum!')">🥁<span>Drum</span></button>
-        <button class="board-btn" onclick="playTone(659,0.4,'square');speakAs(ellieVoice,'Xylophone!')">🎼<span>Xylophone</span></button>
-        <button class="board-btn" onclick="playTone(587,0.5,'sine');speakAs(ellieVoice,'Flute!')">🪈<span>Flute</span></button>
+        <button class="board-btn" onclick="playTone(261,0.5,'triangle');speak('Piano!', false)">🎹<span>Piano</span></button>
+        <button class="board-btn" onclick="playTone(150,0.2,'sawtooth');speak('Drum!', false)">🥁<span>Drum</span></button>
+        <button class="board-btn" onclick="playTone(659,0.4,'square');speak('Xylophone!', false)">🎼<span>Xylophone</span></button>
+        <button class="board-btn" onclick="playTone(587,0.5);speak('Flute!', false)">🪈<span>Flute</span></button>
       </div>`;
   } else if (type === 'bedtimemode') {
     board.innerHTML = `
       <div style="font-size:3rem; margin-bottom:10px;">🐘💤</div>
-      <div style="font-size:1rem; color:#2a72d4; font-weight:600; line-height:1.5; margin-bottom:20px;">
+      <div style="font-size:1rem; color:#555; font-weight:600; line-height:1.5; margin-bottom:20px;">
         Once upon a time, a little elephant named Ellie counted stars... 1, 2, 3... and drifted off to sleep. Goodnight, little one. 🌟
       </div>
-      <button class="lock-btn" style="padding:12px 24px; font-size:1rem;" onclick="playTone(392,1,'sine');speakAs({...ellieVoice,pitch:1.1,rate:0.75},'Sweet dreams, little one.')">Play Lullaby</button>`;
+      <button class="board-btn" style="width:100%; height:60px; border-radius:30px;" onclick="playTone(392,1,'sine');speak('Sweet dreams, little one.', false)">Play Lullaby</button>`;
   }
   
   showScreen(activityScreen);
 }
 
-/* --- CALL LOGIC --- */
+/* ============================================================
+   5. REALISTIC CALL LOGIC
+   ============================================================ */
 function startCall(contactKey) {
-  unlockSpeech();
-  playTone(880, 0.2); // Ring
+  const contact = familyData[contactKey];
+  currentCall = contact;
+  callStep = 0;
   
-  currentContact = familyData[contactKey];
-  currentStep = 0;
-  isPaused = false;
+  // Set UI
+  document.getElementById('callName').textContent = contact.name;
+  document.getElementById('callAvatar').textContent = contact.emoji;
+  document.getElementById('callAvatar').style.background = contact.color;
+  document.getElementById('callStatus').textContent = 'Calling...';
+  document.getElementById('callDialog').textContent = '...';
+  document.getElementById('callNextBtn').style.display = 'none';
+  document.getElementById('listeningBox').classList.remove('active');
   
-  document.getElementById('callAvatar').textContent = currentContact.emoji;
-  document.getElementById('callNameDisplay').textContent = `TALKING WITH ${currentContact.name.toUpperCase()}!`;
-  document.getElementById('callNameTop').textContent = currentContact.name;
-  
-  const g = currentContact.greetings[Math.floor(Math.random()*currentContact.greetings.length)];
-  const q = currentContact.questions[Math.floor(Math.random()*currentContact.questions.length)];
-  const b = currentContact.goodbyes[Math.floor(Math.random()*currentContact.goodbyes.length)];
-  callLines = [g, q, b];
-  
-  document.getElementById('callDialog').textContent = callLines[0];
-  document.getElementById('callNextBtn').style.display = 'block';
+  // Play Ring Sound
+  playTone(440, 0.5);
+  setTimeout(() => playTone(440, 0.5), 600);
   
   showScreen(callScreen);
-  speakAs(currentContact.voice, callLines[0]);
+
+  // Simulate connection delay
+  setTimeout(() => {
+    document.getElementById('callStatus').textContent = 'Connected';
+    playTone(880, 0.1); // Connected chime
+    
+    // Build script
+    const g = contact.greetings[Math.floor(Math.random()*contact.greetings.length)];
+    const q = contact.questions[Math.floor(Math.random()*contact.questions.length)];
+    const b = contact.goodbyes[Math.floor(Math.random()*contact.goodbyes.length)];
+    callLines = [g, q, b];
+    
+    // Speak Greeting
+    document.getElementById('callDialog').textContent = g;
+    speak(g, contact.isMale, () => {
+      document.getElementById('callNextBtn').style.display = 'flex';
+    });
+  }, 1500);
 }
 
-document.getElementById('callNextBtn').addEventListener('click', () => {
-  if (isPaused) return;
+function advanceCall() {
+  if (!currentCall) return;
+  document.getElementById('callNextBtn').style.display = 'none';
   
-  if (currentStep === 0) {
-    currentStep = 1;
+  if (callStep === 0) {
+    // Move to Question
+    callStep = 1;
     document.getElementById('callDialog').textContent = callLines[1];
-    document.getElementById('callNextBtn').style.display = 'none';
     
-    speakAs(currentContact.voice, callLines[1], () => {
-      isPaused = true;
-      document.getElementById('callDialog').textContent += " (Listening...)";
-      setTimeout(() => {
-        isPaused = false;
-        document.getElementById('callDialog').textContent = callLines[1];
-        document.getElementById('callNextBtn').style.display = 'block';
-        playTone(1046, 0.2);
-      }, 4000);
+    speak(callLines[1], currentCall.isMale, () => {
+      // After question, show listening state
+      document.getElementById('listeningBox').classList.add('active');
+      
+      // Wait 5 seconds for child to answer
+      callTimer = setTimeout(() => {
+        document.getElementById('listeningBox').classList.remove('active');
+        document.getElementById('callNextBtn').style.display = 'flex';
+      }, 5000);
     });
     
-  } else if (currentStep === 1) {
-    currentStep = 2;
+  } else if (callStep === 1) {
+    // Move to Goodbye
+    callStep = 2;
     document.getElementById('callDialog').textContent = callLines[2];
-    document.getElementById('callNextBtn').style.display = 'none';
-    speakAs(currentContact.voice, callLines[2], () => {
-      setTimeout(() => endCall(), 2000);
+    
+    speak(callLines[2], currentCall.isMale, () => {
+      // Auto-end after goodbye speaks
+      setTimeout(endCall, 1500);
     });
   }
-});
-
-function endCall() {
-  synth.cancel();
-  playTone(440, 0.3);
-  showScreen(homeScreen);
 }
 
-document.getElementById('callEndBtn').addEventListener('click', endCall);
-document.getElementById('endCallTopBtn').addEventListener('click', endCall);
+function endCall() {
+  clearTimeout(callTimer);
+  synth.cancel(); // Stop any talking
+  playTone(330, 0.3); // Disconnect sound
+  currentCall = null;
+  goHome();
+}
 
 /* Clock */
 function updateTime() {
